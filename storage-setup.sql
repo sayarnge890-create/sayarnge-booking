@@ -4,7 +4,9 @@
 -- Admins with public.user_roles.role = 'admin' can read uploaded files.
 
 alter table public.bookings
-  add column if not exists palm_photo_path text;
+  add column if not exists customer_photo_path text,
+  add column if not exists palm_photo_path text,
+  add column if not exists payment_slip_path text;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
