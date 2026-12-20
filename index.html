@@ -37,20 +37,26 @@ footer{text-align:center;color:#e9d8b8;font-size:12px;padding:18px}
 <button class="service" data-name="Tarot မေးမြန်းခြင်း" data-price="၃၀,၀၀၀ ကျပ်">၈။ 🃏 Tarot မေးမြန်းခြင်း — ၃၀,၀၀၀ ကျပ်</button>
 <button class="service" data-name="Yes / No မေးခွန်း" data-price="၁ ခု ၂၀,၀၀၀ / ၂ ခု ၄၀,၀၀၀ / ၃ ခု ၅၀,၀၀၀ ကျပ်">၉။ ❔ Yes / No မေးခွန်း — ၁ ခု ၂၀,၀၀၀ / ၂ ခု ၄၀,၀၀၀ / ၃ ခု ၅၀,၀၀၀ ကျပ်</button>
 <button class="service" data-name="အခြားသော ကိစ္စရပ်များ" data-price="ဆရာငယ်မှ သတ်မှတ်မည်">၁၀။ ✨ အခြားသော ကိစ္စရပ်များ — ဆရာငယ်မှ သတ်မှတ်မည်</button></div></div>
-<div class="section"><h2>၂။ ကိုယ်ရေးအချက်အလက်</h2>
-<label>အမည်</label><input id="name" placeholder="အမည်ရေးပါ">
-<label>ဖုန်းနံပါတ်</label><input id="phone" placeholder="09xxxxxxxxx" inputmode="tel">
-<label>မွေးသက္ကရာဇ် / မွေးချိန် / မွေးရပ်</label><textarea placeholder="သိရှိသလောက် ဖြည့်ပါ"></textarea>
-<div id="partner" class="hidden"><label>မိမိချစ်သူ၏ အချက်အလက်</label><textarea placeholder="အမည်၊ မွေးသက္ကရာဇ်၊ မွေးချိန်၊ မွေးရပ်"></textarea></div>
-<label>မေးမြန်းလိုသည့်အကြောင်းအရာ</label><textarea placeholder="အသေးစိတ်ရေးသားပါ"></textarea>
-<label>ဓာတ်ပုံ (လိုအပ်ပါက)</label><input type="file" accept="image/*">
-<div class="price" id="price">ကျသင့်ငွေ — ၅၀,၀၀၀ ကျပ်</div>
+<div class="section"><h2>၂။ မေးသူ၏ ကိုယ်ရေးအချက်အလက်</h2>
+<label>အမည်</label><input id="name" placeholder="အမည်ရေးပါ" required>
+<label>မွေးနေ့ / မွေးလ / မွေးခုနှစ်</label><input id="birth_date" placeholder="ဥပမာ - ၁၅ / ၆ / ၁၃၇၀">
+<label>မွေးချိန်နှင့် မွေးရပ်</label><textarea id="birth_details" placeholder="မွေးချိန်၊ မွေးရပ်မြို့/ရွာ (သိရှိသလောက် ဖြည့်ပါ)"></textarea>
+<div id="partner" class="hidden"><label>မိမိချစ်သူ၏ အချက်အလက်</label><textarea id="partner_details" placeholder="အမည်၊ မွေးနေ့၊ မွေးခုနှစ်၊ မွေးချိန်၊ မွေးရပ်"></textarea></div>
+<label>မေးမြန်းလိုသည့် အကြောင်းအရာ</label><textarea id="question" placeholder="အသေးစိတ်ရေးသားပါ"></textarea>
+<label>မေးသူ၏ ဓာတ်ပုံ</label><input id="customer_photo" type="file" accept="image/*">
+<label>လက္ခဏာပုံ (လိုအပ်ပါက)</label><input id="palm_photo" type="file" accept="image/*">
+<p class="note">ဓာတ်ပုံနှင့် လက္ခဏာပုံကို ကြည်လင်ပြတ်သားစွာ ရိုက်တင်ပေးပါ။</p>
 </div>
-<div class="section"><h2>၃။ ငွေလွှဲစလစ်</h2><p>ဦးမင်းမင်းစိုး<br>09 790 290 416<br>KBZ Pay / Wave Pay</p>
-<label>ငွေလွှဲစလစ် ဓာတ်ပုံ</label><input id="slip" type="file" accept="image/*">
-<p class="note">ဒီစာမျက်နှာသည် စမ်းသပ် UI နမူနာဖြစ်သည်။ အမှန်တကယ် booking ပို့ခြင်းနှင့် ငွေပေးချေမှုစစ်ဆေးခြင်းကို Backend ချိတ်ဆက်ပြီးမှ အသုံးပြုနိုင်ပါမည်။</p>
+<div class="section"><h2>၃။ ဈေးနှုန်းနှင့် ဖုန်းနံပါတ်</h2>
+<div class="price" id="price">ကျသင့်ငွေ — ၅၀,၀၀၀ ကျပ်</div>
+<label>ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label><input id="phone" placeholder="09xxxxxxxxx" inputmode="tel" required>
+</div>
+<div class="section"><h2>၄။ ငွေလွှဲပြေစာ</h2>
+<p>ဦးမင်းမင်းစိုး<br>09 790 290 416<br>KBZ Pay / Wave Pay</p>
+<label>ငွေလွှဲပြေစာ ဓာတ်ပုံ</label><input id="slip" type="file" accept="image/*">
+<p class="note">ဓာတ်ပုံနှင့် ငွေလွှဲပြေစာကို Website မှ အမှန်တကယ်သိမ်းဆည်းနိုင်ရန် Supabase Storage ချိတ်ဆက်မှု လိုအပ်ပါသည်။ လက်ရှိတွင် ဖောင်ပုံစံကို ပြင်ဆင်ထားပြီး ဖိုင်သိမ်းဆည်းမှုကို မပြီးသေးပါ။</p>
 <button class="btn" onclick="submitDemo()">မေးမြန်းမည်</button>
-<div id="status" class="status hidden">ငွေလွှဲ စစ်ဆေးနေပါသည် (Pending) — Demo အခြေအနေ</div>
+<div id="status" class="status hidden"></div>
 </div></main></div><footer>© Sayarnge Official</footer></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
@@ -71,12 +77,11 @@ async function submitDemo(){
  const btn=document.querySelector('.btn');btn.disabled=true;btn.textContent='ပို့နေပါသည်...';
  try{
   const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
-  const areas=document.querySelectorAll('textarea');
   const {error}=await db.from('bookings').insert({
    customer_name:name,phone,service:selected,
-   birth_details:areas[0]?.value||'',
-   partner_details:areas[1]?.value||'',
-   question:areas[2]?.value||''
+   birth_details:document.getElementById('birth_date').value + ' | ' + document.getElementById('birth_details').value,
+   partner_details:document.getElementById('partner_details')?.value||'',
+   question:document.getElementById('question').value||''
   });
   if(error)throw error;
   document.getElementById('status').textContent='စာရင်းသွင်းမှုကို လက်ခံရရှိပါပြီ။ ငွေလွှဲစလစ်နှင့် ဓာတ်ပုံကို လက်ရှိတွင် Website မှ မသိမ်းဆည်းရသေးပါ။';
