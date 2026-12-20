@@ -21,6 +21,8 @@ label{display:block;margin:12px 0 5px}input{width:100%;padding:12px;border:1px s
 <label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="new-password" required>
 <div id="confirmWrap"><label for="confirmPassword">Password ထပ်မံရိုက်ပါ</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password"></div>
 <button class="btn" id="submitBtn" type="submit">Customer အကောင့်ဖွင့်မည်</button></form>
+<button type="button" id="forgotBtn" class="back" style="border:0;background:none;font:inherit;cursor:pointer;width:100%">Admin စကားဝှက်မေ့နေပါသလား</button>
+<div id="resetWrap" style="display:none"><label for="newPassword">စကားဝှက်အသစ်</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"><button type="button" class="btn" id="savePasswordBtn">စကားဝှက်အသစ် သိမ်းမည်</button></div>
 <div class="msg" id="message" role="status" aria-live="polite"></div>
 <p class="small">Password ကို Website ထဲတွင် ကိုယ်တိုင်သိမ်းဆည်းခြင်းမပြုပါ။ Supabase Auth က စီမံပေးပါသည်။</p>
 <a class="back" href="index.html">ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</a>
