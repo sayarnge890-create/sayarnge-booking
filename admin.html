@@ -65,6 +65,14 @@ button.secondary{background:#eee7dc}button:disabled{opacity:.5}
      const h=document.createElement('h3');h.textContent=b.customer_name+' — '+b.service;card.append(h);
      const p=document.createElement('p');p.textContent='ဖုန်း: '+b.phone+' | ရက်စွဲ: '+new Date(b.created_at).toLocaleString();card.append(p);
      [['မွေးဖွားမှုအချက်အလက်',b.birth_details],['ဖူးစာဖက်အချက်အလက်',b.partner_details],['မေးခွန်း',b.question]].forEach(([label,value])=>{if(value){const x=document.createElement('p');x.textContent=label+': '+value;card.append(x);}});
+     for(const [label,path] of [['မေးသူဓာတ်ပုံ',b.customer_photo_path],['လက္ခဏာပုံ',b.palm_photo_path],['ငွေလွှဲပြေစာ',b.payment_slip_path],['ဟောစာတမ်း PDF',b.result_pdf_path],['ရလဒ်ဓာတ်ပုံ',b.result_photo_path]]){
+       if(!path)continue;
+       const line=document.createElement('p');line.textContent=label+': ဖွင့်ရန် ပြင်ဆင်နေသည်...';card.append(line);
+       db.storage.from('booking-files').createSignedUrl(path,3600).then(({data,error})=>{
+         if(error){line.textContent=label+': ဖိုင်ဖွင့်မရပါ ('+error.message+')';return;}
+         const link=document.createElement('a');link.href=data.signedUrl;link.target='_blank';link.rel='noopener';link.textContent=label+' ကြည့်ရန်';line.replaceChildren(link);
+       });
+     }
      const pay=document.createElement('select');[['pending','ငွေလွှဲစစ်ဆေးရန်'],['approved','ငွေလွှဲအတည်ပြုပြီး'],['rejected','ငွေလွှဲငြင်းပယ်']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;pay.append(o)});pay.value=b.payment_status;card.append(pay);
      const state=document.createElement('select');[['new','အသစ်'],['in_progress','ဆောင်ရွက်နေဆဲ'],['completed','ပြီးစီး'],['cancelled','ပယ်ဖျက်']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;state.append(o)});state.value=b.booking_status;card.append(state);
      const result=document.createElement('textarea');result.placeholder='ဟောစာတမ်းစာသား (လိုအပ်ပါက)';result.value=b.result_text||'';card.append(result);
