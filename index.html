@@ -95,7 +95,7 @@ async function submitDemo(){
    partner_details:document.getElementById('partner_details')?.value||'',
    question:document.getElementById('question').value||'',
    customer_photo_path:customerPhoto,payment_slip_path:slip,
-   admin_note:palmPhoto?'လက္ခဏာပုံ: '+palmPhoto:''
+   palm_photo_path:palmPhoto
   });
   if(error)throw error;
   const status=document.getElementById('status');status.textContent='စာရင်းသွင်းမှု အောင်မြင်စွာ ပို့ပြီးပါပြီ။ တင်ထားသော ဓာတ်ပုံ/ပြေစာများကို သိမ်းဆည်းထားပါသည်။';status.classList.remove('hidden');
