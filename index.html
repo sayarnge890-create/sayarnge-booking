@@ -15,7 +15,7 @@
 main{padding:20px 18px}.section{margin:0 0 18px}.section h2{font-size:18px;margin:0 0 12px;color:#4a3156}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:9px}.service{border:1px solid #e9dfd1;background:white;border-radius:14px;padding:12px 10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:66px}.service.active{border:2px solid var(--gold);background:#fff8e8}
 label{display:block;font-size:14px;margin:10px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #ddd1c3;border-radius:11px;font:inherit;background:#fff}textarea{min-height:75px}
-.price{background:#f8efd9;padding:12px;border-radius:12px;margin:14px 0;font-weight:bold}.btn{width:100%;border:0;border-radius:13px;background:linear-gradient(90deg,#b88735,#e0bd70);padding:13px;color:#241a24;font:700 16px Padauk;cursor:pointer}
+.price{background:#f8efd9;padding:12px;border-radius:12px;margin:14px 0;font-weight:bold}.step{display:none}.step.active{display:block}.step-actions{display:flex;gap:9px;margin-top:16px}.step-actions .btn{flex:1}.secondary-step{background:#eee7dc!important;color:#30243a!important}.btn{width:100%;border:0;border-radius:13px;background:linear-gradient(90deg,#b88735,#e0bd70);padding:13px;color:#241a24;font:700 16px Padauk;cursor:pointer}
 .note{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none}.status{margin-top:14px;padding:13px;border-radius:12px;background:#f1ecf8;color:#49345b}
 .contact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.contact a{color:#63477a;text-decoration:none;font-size:13px}
 footer{text-align:center;color:#e9d8b8;font-size:12px;padding:18px}
@@ -26,18 +26,18 @@ footer{text-align:center;color:#e9d8b8;font-size:12px;padding:18px}
 <div class="brand"><span class="pill">ဗေဒင် Booking ဝန်ဆောင်မှု</span><h1>🔮 SAYARNGE OFFICIAL</h1><p>ဆရာငယ် (လိုတရ)</p>
 <div class="contact"><a href="tel:09790290416">☎ 09 790290416</a><a href="https://t.me/sayarnge777">Telegram @sayarnge777</a></div></div>
 <main>
-<div class="section"><h2>၁။ ဝန်ဆောင်မှု ရွေးချယ်ပါ</h2><div class="services" id="services">
-<button class="service active" data-name="ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း" data-price="၅၀,၀၀၀ ကျပ်">၁။ 🌙 ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း</button>
-<button class="service" data-name="ကလေးအမည်ပေးခြင်း" data-price="၅၀,၀၀၀ ကျပ်">၂။ 👶 ကလေးအမည်ပေးခြင်း</button>
-<button class="service" data-name="မင်္ဂလာဆောင် / ဆိုင်အမည်ပေးခြင်း" data-price="၉၀,၀၀၀ ကျပ်">၃။ ✍️ မင်္ဂလာဆောင် / ဆိုင်အမည်ပေးခြင်း</button>
-<button class="service" data-name="ဖူးစာဇာတာတိုက် စစ်ဆေးခြင်း" data-price="၉၀,၀၀၀ ကျပ်">၄။ 💞 ဖူးစာဇာတာတိုက် စစ်ဆေးခြင်း</button>
-<button class="service" data-name="တစ်နှစ်စာ ဟောစာတမ်း" data-price="၆၀,၀၀၀ ကျပ်">၅။ 📜 တစ်နှစ်စာ ဟောစာတမ်း</button>
-<button class="service" data-name="အချစ်ရေး / အိမ်ထောင်ရေး" data-price="၉၀,၀၀၀ ကျပ်">၆။ ❤️ အချစ်ရေး / အိမ်ထောင်ရေး</button>
-<button class="service" data-name="အထူးကိစ္စရပ်များ" data-price="၁၅၀,၀၀၀ ကျပ်">၇။ ⭐ အထူးကိစ္စရပ်များ</button>
-<button class="service" data-name="Tarot မေးမြန်းခြင်း" data-price="၃၀,၀၀၀ ကျပ်">၈။ 🃏 Tarot မေးမြန်းခြင်း</button>
-<button class="service" data-name="Yes / No မေးခွန်း" data-price="၁ ခု ၂၀,၀၀၀ / ၂ ခု ၄၀,၀၀၀ / ၃ ခု ၅၀,၀၀၀ ကျပ်">၉။ ❔ Yes / No မေးခွန်း</button>
-<button class="service" data-name="အခြားသော ကိစ္စရပ်များ" data-price="ဆရာငယ်မှ သတ်မှတ်မည်">၁၀။ ✨ အခြားသော ကိစ္စရပ်များ</button></div></div>
-<div class="section"><h2>၂။ မေးသူ၏ ကိုယ်ရေးအချက်အလက်</h2>
+<div class="section step active" id="step1"><h2>၁။ ဝန်ဆောင်မှု ရွေးချယ်ပါ</h2><div class="services" id="services">
+<button class="service active" data-name="ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း">၁။ 🌙 ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း</button>
+<button class="service" data-name="ကလေးအမည်ပေးခြင်း">၂။ 👶 ကလေးအမည်ပေးခြင်း</button>
+<button class="service" data-name="မင်္ဂလာဆောင် / ဆိုင်အမည်ပေးခြင်း">၃။ ✍️ မင်္ဂလာဆောင် / ဆိုင်အမည်ပေးခြင်း</button>
+<button class="service" data-name="ဖူးစာဇာတာတိုက် စစ်ဆေးခြင်း">၄။ 💞 ဖူးစာဇာတာတိုက် စစ်ဆေးခြင်း</button>
+<button class="service" data-name="တစ်နှစ်စာ ဟောစာတမ်း">၅။ 📜 တစ်နှစ်စာ ဟောစာတမ်း</button>
+<button class="service" data-name="အချစ်ရေး / အိမ်ထောင်ရေး">၆။ ❤️ အချစ်ရေး / အိမ်ထောင်ရေး</button>
+<button class="service" data-name="အထူးကိစ္စရပ်များ">၇။ ⭐ အထူးကိစ္စရပ်များ</button>
+<button class="service" data-name="Tarot မေးမြန်းခြင်း">၈။ 🃏 Tarot မေးမြန်းခြင်း</button>
+<button class="service" data-name="Yes / No မေးခွန်း">၉။ ❔ Yes / No မေးခွန်း</button>
+<button class="service" data-name="အခြားသော ကိစ္စရပ်များ">၁၀။ ✨ အခြားသော ကိစ္စရပ်များ</button></div><div class="step-actions"><button class="btn" type="button" onclick="nextStep()">ရှေ့ဆက်မည်</button></div></div>
+<div class="section step" id="step2"><h2>၂။ မေးသူ၏ ကိုယ်ရေးအချက်အလက်</h2>
 <label>အမည်</label><input id="name" placeholder="အမည်ရေးပါ" required>
 <label>မွေးနေ့ / မွေးလ / မွေးခုနှစ်</label><input id="birth_date" placeholder="ဥပမာ - ၁၅ / ၆ / ၁၃၇၀">
 <label>မွေးချိန်နှင့် မွေးရပ်</label><textarea id="birth_details" placeholder="မွေးချိန်၊ မွေးရပ်မြို့/ရွာ (သိရှိသလောက် ဖြည့်ပါ)"></textarea>
@@ -45,17 +45,17 @@ footer{text-align:center;color:#e9d8b8;font-size:12px;padding:18px}
 <label>မေးမြန်းလိုသည့် အကြောင်းအရာ</label><textarea id="question" placeholder="အသေးစိတ်ရေးသားပါ"></textarea>
 <label>မေးသူ၏ ဓာတ်ပုံ</label><input id="customer_photo" type="file" accept="image/*">
 <label>လက္ခဏာပုံ (လိုအပ်ပါက)</label><input id="palm_photo" type="file" accept="image/*">
-<p class="note">ဓာတ်ပုံနှင့် လက္ခဏာပုံကို ကြည်လင်ပြတ်သားစွာ ရိုက်တင်ပေးပါ။</p>
+<p class="note">ဓာတ်ပုံနှင့် လက္ခဏာပုံကို ကြည်လင်ပြတ်သားစွာ ရိုက်တင်ပေးပါ။</p><div class="step-actions"><button class="btn secondary-step" type="button" onclick="prevStep()">နောက်သို့</button><button class="btn" type="button" onclick="nextStep()">ရှေ့ဆက်မည်</button></div>
 </div>
-<div class="section"><h2>၃။ ဆက်သွယ်ရန် ဖုန်းနံပါတ်</h2>
-<label>ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label><input id="phone" placeholder="09xxxxxxxxx" inputmode="tel" required>
+<div class="section step" id="step3"><h2>၃။ ဆက်သွယ်ရန် ဖုန်းနံပါတ်</h2>
+<label>ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label><input id="phone" placeholder="09xxxxxxxxx" inputmode="tel" required><div class="step-actions"><button class="btn secondary-step" type="button" onclick="prevStep()">နောက်သို့</button><button class="btn" type="button" onclick="nextStep()">ရှေ့ဆက်မည်</button></div>
 </div>
-<div class="section"><h2>၄။ ဈေးနှုန်းနှင့် ငွေလွှဲပြေစာ</h2>
+<div class="section step" id="step4"><h2>၄။ နောက်ဆုံးအဆင့် — ဈေးနှုန်းနှင့် ငွေလွှဲပြေစာ</h2>
 <div class="price" id="price">ကျသင့်ငွေ — ၅၀,၀၀၀ ကျပ်</div>
 <p>ဦးမင်းမင်းစိုး<br>09 790 290 416<br>KBZ Pay / Wave Pay</p>
 <label>ငွေလွှဲပြေစာ ဓာတ်ပုံ</label><input id="slip" type="file" accept="image/*">
 <p class="note">ဓာတ်ပုံနှင့် ငွေလွှဲပြေစာများကို သီးသန့် Supabase Storage ထဲသို့ သိမ်းဆည်းပါမည်။ ဖိုင်တစ်ခုလျှင် ၈ MB အထိ တင်နိုင်ပါသည်။</p>
-<button class="btn" onclick="submitDemo()">မေးမြန်းမည်</button>
+<div class="step-actions"><button class="btn secondary-step" type="button" onclick="prevStep()">နောက်သို့</button><button class="btn" onclick="submitDemo()">စာရင်းသွင်းမည်</button></div>
 <div id="status" class="status hidden"></div>
 </div></main></div><footer>© Sayarnge Official</footer></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -63,11 +63,38 @@ footer{text-align:center;color:#e9d8b8;font-size:12px;padding:18px}
 <script>
 const db=window.supabase?.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
 let selected="ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း";
+const servicePrices={
+ "ဇာတာခွင် / ကံဇာတာ စစ်ဆေးခြင်း":"၅၀,၀၀၀ ကျပ်",
+ "ကလေးအမည်ပေးခြင်း":"၅၀,၀၀၀ ကျပ်",
+ "မင်္ဂလာဆောင် / ဆိုင်အမည်ပေးခြင်း":"၉၀,၀၀၀ ကျပ်",
+ "ဖူးစာဇာတာတိုက် စစ်ဆေးခြင်း":"၉၀,၀၀၀ ကျပ်",
+ "တစ်နှစ်စာ ဟောစာတမ်း":"၆၀,၀၀၀ ကျပ်",
+ "အချစ်ရေး / အိမ်ထောင်ရေး":"၉၀,၀၀၀ ကျပ်",
+ "အထူးကိစ္စရပ်များ":"၁၅၀,၀၀၀ ကျပ်",
+ "Tarot မေးမြန်းခြင်း":"၃၀,၀၀၀ ကျပ်",
+ "Yes / No မေးခွန်း":"၁ ခု ၂၀,၀၀၀ / ၂ ခု ၄၀,၀၀၀ / ၃ ခု ၅၀,၀၀၀ ကျပ်",
+ "အခြားသော ကိစ္စရပ်များ":"ဆရာငယ်မှ သတ်မှတ်မည်"
+};
+function showStep(n){
+ document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('active',i===n-1));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextStep(){
+ const current=document.querySelector('.step.active');
+ if(current?.id==='step2'&&!document.getElementById('name').value.trim()){alert('အမည် ဖြည့်ပေးပါ။');return;}
+ if(current?.id==='step3'&&!document.getElementById('phone').value.trim()){alert('ဖုန်းနံပါတ် ဖြည့်ပေးပါ။');return;}
+ const n=Number(current?.id.replace('step','')||1);showStep(Math.min(4,n+1));
+}
+function prevStep(){
+ const current=document.querySelector('.step.active');
+ const n=Number(current?.id.replace('step','')||1);showStep(Math.max(1,n-1));
+}
+document.getElementById('price').textContent='ကျသင့်ငွေ — '+servicePrices[selected];
 document.querySelectorAll('.service').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.service').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');selected=b.dataset.name;
  document.getElementById('partner').classList.toggle('hidden',!selected.includes('ဖူးစာ')&&!selected.includes('အချစ်ရေး'));
- document.getElementById('price').textContent='ကျသင့်ငွေ — '+(b.dataset.price||'ဆရာငယ်မှ သတ်မှတ်မည်');
+ document.getElementById('price').textContent='ကျသင့်ငွေ — '+(servicePrices[selected]||'ဆရာငယ်မှ သတ်မှတ်မည်');
 }));
 async function uploadBookingFile(file,kind){
  if(!file)return null;
