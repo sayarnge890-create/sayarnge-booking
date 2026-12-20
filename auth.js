@@ -33,6 +33,46 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
+  const forgotBtn = document.getElementById("forgotBtn");
+  const resetWrap = document.getElementById("resetWrap");
+  const newPassword = document.getElementById("newPassword");
+  const savePasswordBtn = document.getElementById("savePasswordBtn");
+
+  forgotBtn?.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    if (!email) { show("အရင်ဆုံး Email နေရာတွင် သင့်အကောင့်အီးမေးလ်ကို ထည့်ပါ။"); return; }
+    forgotBtn.disabled = true;
+    try {
+      const redirectTo = new URL("auth.html", window.location.href).href;
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      show("စကားဝှက်အသစ်ပြုလုပ်ရန် လင့်ခ်ကို သင့် Email သို့ ပို့ပြီးပါပြီ။ Inbox နှင့် Spam ကို စစ်ဆေးပါ။");
+    } catch (error) { show(error.message || "စကားဝှက်ပြန်သတ်မှတ်ရန် မအောင်မြင်ပါ။"); }
+    finally { forgotBtn.disabled = false; }
+  });
+
+  client.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      resetWrap.style.display = "block";
+      forgotBtn.style.display = "none";
+      show("စကားဝှက်အသစ်ကို အောက်တွင် ထည့်သွင်းပါ။");
+    }
+  });
+
+  savePasswordBtn?.addEventListener("click", async () => {
+    const password = newPassword.value;
+    if (password.length < 8) { show("စကားဝှက်အသစ်ကို အနည်းဆုံး ၈ လုံး ထည့်ပါ။"); return; }
+    savePasswordBtn.disabled = true;
+    try {
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      resetWrap.style.display = "none";
+      show("စကားဝှက်အသစ် ပြောင်းပြီးပါပြီ။ Admin အဖြစ် ဝင်ကြည့်နိုင်ပါပြီ။");
+      setMode("admin");
+    } catch (error) { show(error.message || "စကားဝှက်ပြောင်းရန် မအောင်မြင်ပါ။"); }
+    finally { savePasswordBtn.disabled = false; }
+  });
+
   async function getRole(userId) {
     const { data, error } = await client.from("user_roles").select("role").eq("user_id", userId).maybeSingle();
     if (error) throw error;
