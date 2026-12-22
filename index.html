@@ -61,10 +61,10 @@ function collectDetails(){const ids=["a_dob","a_day","a_time","a_place","b_dob",
 async function submitBooking(){const file=document.getElementById("slip").files[0];if(!file){alert("ငွေလွှဲစလစ် ဓာတ်ပုံတင်ပေးပါ။");return}if(file.size>6*1024*1024){alert("ဓာတ်ပုံဖိုင် 6MB ထက် မကြီးရပါ။");return}
 const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="ပို့နေပါသည်...";
 try{const path=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await client.storage.from("booking-slips").upload(path,file,{upsert:false,contentType:file.type});if(up.error)throw up.error;
-const detail=collectDetails();const ins=await client.from("bookings").insert({customer_name:val("customerName"),phone:val("customerPhone"),service:services[selected],birth_details:JSON.stringify(detail),question:detail.questions||detail.extra||null,payment_slip_path:path,payment_status:"pending",booking_status:"new"}).select("id").single();if(ins.error)throw ins.error;
-localStorage.setItem("sayarnge_last_booking",ins.data.id);document.getElementById("customerStatus").textContent="⏳ Booking လက်ခံရရှိပါပြီ။ ငွေလွှဲစလစ်ကို ဆရာငယ်မှ စစ်ဆေးနေပါသည်။";showStep(4);checkCustomerStatus();
+const detail=collectDetails();const bookingId=crypto.randomUUID();const ins=await client.from("bookings").insert({id:bookingId,customer_name:val("customerName"),phone:val("customerPhone"),service:services[selected],birth_details:JSON.stringify(detail),question:detail.questions||detail.extra||null,payment_slip_path:path,payment_status:"pending",booking_status:"new"});if(ins.error)throw ins.error;
+localStorage.setItem("sayarnge_last_booking",bookingId);document.getElementById("customerStatus").textContent="⏳ Booking လက်ခံရရှိပါပြီ။ ငွေလွှဲစလစ်ကို ဆရာငယ်မှ စစ်ဆေးနေပါသည်။ ဆရာငယ်မှ ဆက်သွယ်ပေးပါမည်။";showStep(4);
 }catch(e){console.error(e);alert("Booking ပို့မရပါ။ Supabase Storage နှင့် Database policy များကို စစ်ဆေးပေးပါ။ ("+(e.message||"Error")+")")}finally{btn.disabled=false;btn.textContent="စလစ်တင်ပြီး Booking ပို့မည်"}}
-async function checkCustomerStatus(){const id=localStorage.getItem("sayarnge_last_booking");if(!id)return;const r=await client.from("bookings").select("payment_status,booking_status").eq("id",id).maybeSingle();if(!r.error&&r.data){const t=r.data.payment_status==="approved"?"🟢 ငွေလွှဲမှု အတည်ပြုပြီးပါပြီ။":r.data.payment_status==="rejected"?"🔴 ငွေလွှဲစလစ်ကို ပြန်လည်စစ်ဆေးရန် လိုအပ်ပါသည်။":"⏳ ငွေလွှဲစလစ်ကို ဆရာငယ်မှ စစ်ဆေးနေပါသည်။";document.getElementById("customerStatus").textContent=t}}
+
 function openAdmin(){document.getElementById("adminPanel").classList.remove("hidden");for(let i=1;i<=4;i++)document.getElementById("step"+i).classList.add("hidden")}
 function closeAdmin(){document.getElementById("adminPanel").classList.add("hidden");showStep(1)}
 async function loginAdmin(){const {data,error}=await client.auth.signInWithPassword({email:val("adminEmail"),password:document.getElementById("adminPass").value});if(error){alert("Admin Login မအောင်မြင်ပါ။ Email / Password နှင့် user_roles တွင် admin ခွင့်ပြုချက်ရှိမရှိ စစ်ဆေးပါ။");return}document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminContent").classList.remove("hidden");await loadBookings()}
@@ -72,5 +72,5 @@ async function loadBookings(){const box=document.getElementById("bookingInfo");b
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function approveBooking(id){const r=await client.from("bookings").update({payment_status:"approved"}).eq("id",id);if(r.error){alert("Approve မအောင်မြင်ပါ။ Admin ခွင့်ပြုချက်ကို စစ်ဆေးပါ။");return}await loadBookings()}
 async function logoutAdmin(){await client.auth.signOut();document.getElementById("adminContent").classList.add("hidden");document.getElementById("adminLogin").classList.remove("hidden")}
-renderServices();if(localStorage.getItem("sayarnge_last_booking"))checkCustomerStatus();
+renderServices();
 </script></body></html>
